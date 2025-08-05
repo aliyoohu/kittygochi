@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="{{ url_for('static', filename='images/paw.ico') }}" type=”image/x-icon”>
+        <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/main.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/cats.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/interactables.css') }}">
+        <style>
+            body {
+                background-image: url("/static/images/backpattern.png");
+                cursor: url("/static/images/paw.png"), auto;
+            }
+            #background {
+                background: url("/static/images/background.gif") no-repeat;
+                background-size: 100% 100%;
+                height: 900px;
+                width: 1600px;
+                display: flex;
+                position: relative;
+                margin: auto;
+                margin-top: 1vh;
+                border-radius: 25px;
+            }
+            </style>
+        <title>kittygochi</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+        <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+        <script src="{{ url_for('static', filename='js/dragndrop.js') }}"></script>
+    </head>
+    <body>
+        <!-- Audio -->
+        <audio id="audio">
+            <source src="{{ url_for('static', filename='newjeans-lofi.mp3') }}" type="audio/mp3" />
+        </audio>
+        <!-- Cover and Actions -->
+        <div id="cover">
+            <img class="action" id="puff-animation" src="{{ url_for('static', filename='images/puff.gif') }}">
+            <img class="action" id="bathroom-animation" src="{{ url_for('static', filename='images/bathroom.gif') }}">
+            <img class="action" id="nightstand-animation" src="{{ url_for('static', filename='images/nightstand.gif') }}">
+            <img class="action" id="catstand-animation" src="{{ url_for('static', filename='images/catstand.gif') }}">
+            <img class="action" id="ball-animation" src="{{ url_for('static', filename='images/ball.gif') }}">
+            <img class="action" id="laser-animation" src="{{ url_for('static', filename='images/laser.gif') }}">
+            <img class="action" id="cattoy-animation" src="{{ url_for('static', filename='images/cattoy.gif') }}">
+        </div>
+        <!-- Carousel -->
+        <div id="toys" class="carousel"
+            data-flickity='{ "imagesLoaded": true,  "wrapAround": true, "cellAlign": "center" }'>
+            <img class="carousel-image" src="{{ url_for('static', filename='images/laser.png') }}">
+            <img class="carousel-image" src="{{ url_for('static', filename='images/cattoy.png') }}">
+            <img class="carousel-image" src="{{ url_for('static', filename='images/ball.png') }}">
+        </div>
+        <!-- Background -->
+        <div id="background">
+            <!-- Audio button -->
+            <img onclick="play()" class="player_button" src="{{ url_for('static', filename='images/player.png') }}">
+            <!-- Cat place -->
+            
+            <img class="interact kitty" id="{{ position }}" src="{{ url_for('static', filename="images/"+ position +".png") }}">
+            <!-- Lights -->
+            <img id="lights" src="{{ url_for('static', filename='images/lights.png') }}">
+            <!-- Interactables -->
+            <img class="droppable" id="catstand" src="{{ url_for('static', filename='images/catstand.png') }}">
+            <img class="droppable" id="box" src="{{ url_for('static', filename='images/box.png') }}">
+            <img class="droppable" id="puff" src="{{ url_for('static', filename='images/puff.png') }}">
+            <img class="droppable" id="nightstand" src="{{ url_for('static', filename='images/nightstand.png') }}">
+            <img class="droppable" id="bathroom" src="{{ url_for('static', filename='images/bathroom.png') }}">
+        </div>
+        <div id="help">
+            <p>Попробуйте перетащить котика на подсвеченные объекты!</p>
+        </div>
+    </body>
+</html>

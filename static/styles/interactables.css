@@ -1,0 +1,38 @@
+#catstand {
+    align-items: stretch;
+    position: absolute;
+    left: 11.8%;
+    top: 32%;
+}
+#box {
+    align-items: stretch;
+    position: absolute;
+    left: 35%;
+    top: 58%;
+}
+#box:hover {
+    transform:scale(1.05);
+  }
+#puff {
+    align-items: stretch;
+    position: absolute;
+    left: 42%;
+    top: 72%;
+    z-index: 75;
+}
+#nightstand {
+    align-items: stretch;
+    position: absolute;
+    right: 9.5%;
+    bottom: 11.9%;
+}
+#bathroom {
+    align-items: stretch;
+    position: absolute;
+    right: 0%;
+    bottom: 10.2%;
+}
+
+
+
+

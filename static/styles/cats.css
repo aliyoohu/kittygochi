@@ -1,0 +1,24 @@
+.kitty {
+    z-index: 85;
+}
+#bed {
+    align-items: stretch;
+    width: auto;
+    position: absolute;
+    left: 50%;
+    top: 45%;
+}
+#shelf {
+    align-items: stretch;
+    width: auto;
+    position: absolute;
+    left: 5%;
+    top: 2%;
+}
+#window {
+    align-items: stretch;
+    width: auto;
+    position: absolute;
+    right: 40%;
+    top: 24%;
+}
